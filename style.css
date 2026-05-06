@@ -314,8 +314,11 @@ body {
     bottom: -10px;
 }
 
-.candle:hover {
-    transform: scale(1.1);
+/* Hover только на устройствах с настоящей мышью — иначе на iOS залипает после тапа */
+@media (hover: hover) {
+    .candle:hover {
+        transform: scale(1.1);
+    }
 }
 
 .candle:active {
@@ -353,13 +356,43 @@ body {
 }
 
 .candle.out .flame {
+    animation: none;
     opacity: 0;
     transform: translateX(-50%) scale(0);
-    transition: all 0.4s ease;
+    box-shadow: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Дымок после задувания */
+.candle.out::before {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 8px;
+    height: 22px;
+    background: radial-gradient(ellipse at center, rgba(180, 180, 180, 0.7) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    animation: smoke 1.4s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes smoke {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px) scale(2);
+    }
 }
 
 .candle.out {
-    opacity: 0.6;
+    opacity: 0.55;
+    transform: scale(1) !important;
+    cursor: default;
 }
 
 /* Карточка пожелания */
